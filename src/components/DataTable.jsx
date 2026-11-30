@@ -2,6 +2,7 @@
 import React from 'react';
 import { Ban, Check, Edit3, X } from 'lucide-react';
 import { date, statusText, tone } from './constants';
+import TimesheetGrid from './TimesheetGrid';
 
 export function RoleBadge({ role }) {
   return <span className={`role-badge ${String(role).toLowerCase()}`}>
@@ -181,15 +182,7 @@ export default function DataTable({
     </tr>)}</tbody>
   </table>;
 
-  if (tab === 'timesheet') return <table>
-    <thead><tr><th>Nhân viên</th><th>Mã nhân viên</th><th>Phòng ban</th><th>Tổng ngày công</th><th>Giờ cộng thêm</th><th>Tăng ca x1.5</th><th>Tăng ca x2</th><th>Tăng ca x3.5</th><th>Tổng ngày nghỉ</th></tr></thead>
-    <tbody>{rows.map(r => <tr key={r.id}>
-      <td><div className="person-cell"><span className={`table-avatar ${tone(r.fullName)}`}>{(r.fullName || 'N').slice(0, 1).toUpperCase()}</span><span><b>{r.fullName}</b></span></div></td>
-      <td>{r.employeeCode || '—'}</td><td>{r.department || '—'}</td><td><b>{r.totalWorkDays}</b> ngày</td>
-      <td><b>{r.bonusHours || 0}</b> giờ</td><td>{r.overtimeWeekday15 || 0} giờ</td>
-      <td>{r.overtimeSunday2 || 0} giờ</td><td>{r.overtimeSundayNight35 || 0} giờ</td><td>{r.leaveDays} ngày</td>
-    </tr>)}</tbody>
-  </table>;
+  if (tab === 'timesheet') return <TimesheetGrid rows={rows} />;
 
   return null;
 }
