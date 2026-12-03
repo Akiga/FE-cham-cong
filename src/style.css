@@ -464,7 +464,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .office-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .office-count { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; background: var(--brand-tint); color: var(--brand-strong); font-size: 14px; }
 .office-bar .icon-button { margin-left: auto; }
-.office-stage { position: relative; height: clamp(420px, calc(100vh - 250px), 760px); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #dff3f4 0%, #f3f8f8 100%); }
+.office-stage { position: relative; height: clamp(420px, calc(100vh - 250px), 760px); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #0d1b33 0%, #1d3557 100%); }
 .office-stage canvas { display: block; touch-action: none; }
 .office-empty { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); max-width: calc(100% - 28px); padding: 9px 16px; border-radius: 12px; background: rgba(255,255,255,.94); border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); text-align: center; pointer-events: none; }
 .office-empty.error { color: var(--red); background: var(--red-tint); border-color: transparent; }
@@ -545,3 +545,4 @@ tbody tr:last-child td { border-bottom: 0; }
 .ts-tip dl { display: grid; grid-template-columns: 96px 1fr; gap: 4px 10px; margin: 0; }
 .ts-tip dt { color: var(--ink-3); }
 .ts-tip dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.ts-grid thead th.ts-sum small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); }

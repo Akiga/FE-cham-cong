@@ -20,6 +20,7 @@ const fmtDur = hours => {
 const hhmm = value => value
   ? new Date(value).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' })
   : '—';
+const otCell = hours => (Number(hours) > 0 ? `${fmtNum(hours)} giờ` : '—');
 const vnToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 
 function statusText(day, date, today) {
@@ -114,15 +115,15 @@ export default function TimesheetGrid({ rows }) {
           {days.map(d => <th key={d.n} className={`ts-day${d.weekday === 0 ? ' sun' : d.weekday === 6 ? ' sat' : ''}${d.date === today ? ' today' : ''}`}>
             <b>{d.n}</b><span>{WEEKDAY_SHORT[d.weekday]}</span>
           </th>)}
-          <th className="ts-sum">Công</th><th className="ts-sum">Đủ giờ</th><th className="ts-sum">Thiếu giờ</th>
-          <th className="ts-sum">Tăng ca</th><th className="ts-sum">Nghỉ</th>
+          <th className="ts-sum">Công</th>
+          <th className="ts-sum">Tăng ca<small>x1,5</small></th>
+          <th className="ts-sum">Tăng ca<small>x2</small></th>
+          <th className="ts-sum">Tăng ca<small>x3,5</small></th>
+          <th className="ts-sum">Nghỉ</th>
         </tr>
       </thead>
       <tbody>
         {rows.map(row => {
-          const list = Object.values(row.days || {});
-          const full = list.filter(x => x.status === 'full').length;
-          const short = list.filter(x => x.status === 'short').length;
           return <tr key={row.id}>
             <td className="ts-name">
               <div className="person-cell">
@@ -142,9 +143,9 @@ export default function TimesheetGrid({ rows }) {
               </td>;
             })}
             <td className="ts-sum"><b>{row.totalWorkDays}</b></td>
-            <td className="ts-sum">{full}</td>
-            <td className="ts-sum">{short}</td>
-            <td className="ts-sum">{fmtNum(row.overtimeHours || 0)} giờ</td>
+            <td className="ts-sum">{otCell(row.overtimeWeekday15)}</td>
+            <td className="ts-sum">{otCell(row.overtimeSunday2)}</td>
+            <td className="ts-sum">{otCell(row.overtimeSundayNight35)}</td>
             <td className="ts-sum">{row.leaveDays}</td>
           </tr>;
         })}

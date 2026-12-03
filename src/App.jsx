@@ -72,7 +72,6 @@ export default function App() {
   const canReview = isAdmin || isManager;
   const canSeeEmployees = canReview;
   const visibleNav = NAV.filter(([id]) => {
-    if (id === 'office') return canReview;
     if (id === 'employees') return canSeeEmployees;
     if (id === 'locations') return isAdmin;
     if (id === 'shifts') return canReview;
@@ -161,9 +160,6 @@ export default function App() {
 
   useEffect(() => { load(); }, [token, tab, filterMonth, filterFrom, filterTo]);
   useEffect(() => { loadLookups(); }, [token, role]);
-  useEffect(() => {
-    if (tab === 'office' && !canReview) setTab('dashboard');
-  }, [tab, canReview]);
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(() => setMessage(''), 4500);
@@ -456,7 +452,7 @@ export default function App() {
         />
       )}
 
-      {tab === 'office' && canReview && <Office3D api={api} user={user} role={role} locations={locations} />}
+      {tab === 'office' && <Office3D api={api} user={user} role={role} locations={locations} />}
 
       {tab !== 'dashboard' && tab !== 'office' && <>
         <section className="content-toolbar"><div className="toolbar-actions">
